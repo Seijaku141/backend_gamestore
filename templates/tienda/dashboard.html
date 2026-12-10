@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load tienda_extras %}
+{% block titulo %}Panel{% endblock %}
+{% block contenido %}
+<h1 class="mb-4">Panel</h1>
+<div class="row g-3 mb-4">
+  {% for nombre, valor in indicadores %}
+  <div class="col-6 col-lg-3">
+    <div class="tarjeta indicador"><p class="small-caps mb-2">{{ nombre }}</p><div class="valor">{{ valor }}</div></div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-lg-5">
+    <div class="tarjeta"><p class="small-caps">Pedidos por estado</p><canvas id="grafico" height="220"></canvas></div>
+  </div>
+  <div class="col-lg-7">
+    <h2 class="fs-5 mb-3">Pedidos recientes</h2>
+    <table class="tabla">
+      <tbody>
+      {% for p in recientes %}
+        <tr><td>{{ p.codigo }}</td><td>{{ p.videojuego.nombre }}</td><td><span class="estado estado-{{ p.estado }}">{{ p.get_estado_display }}</span></td><td class="num">{{ p.total|clp }}</td></tr>
+      {% empty %}<tr><td class="muted">Sin pedidos todavía.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    <h2 class="fs-5 mt-4 mb-3">Actividad reciente</h2>
+    {% for h in actividad %}
+      <div class="py-2 border-bottom small">{{ h.descripcion }}<div class="muted">{{ h.usuario.username|default:"sistema" }} · {{ h.fecha|date:"d/m H:i" }}</div></div>
+    {% endfor %}
+  </div>
+</div>
+{{ grafico|json_script:"datos-grafico" }}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const g = JSON.parse(document.getElementById("datos-grafico").textContent);
+  new Chart(document.getElementById("grafico"), {
+    type: "doughnut",
+    data: { labels: g.labels, datasets: [{ data: g.data, backgroundColor: g.colors, borderWidth: 2, borderColor: "#fff" }] },
+    options: { cutout: "68%", plugins: { legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 8 } } } }
+  });
+</script>
+{% endblock %}

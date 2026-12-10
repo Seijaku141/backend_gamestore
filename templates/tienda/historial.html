@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Historial{% endblock %}
+{% block contenido %}
+<h1 class="mb-1">Historial de operaciones</h1>
+<p class="muted mb-4">{% if es_admin %}Todas las acciones del sistema.{% else %}Tus acciones registradas.{% endif %}</p>
+{% include "tienda/parciales/_filtros.html" %}
+{% if pagina %}
+<table class="tabla">
+  <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Operación</th><th>Detalle</th></tr></thead>
+  <tbody>
+  {% for h in pagina %}
+    <tr>
+      <td class="muted text-nowrap">{{ h.fecha|date:"d/m/Y H:i:s" }}</td>
+      <td>{{ h.usuario.username|default:"sistema" }}</td>
+      <td><span class="etiqueta">{{ h.get_accion_display }}</span></td>
+      <td>{{ h.descripcion }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% include "tienda/parciales/_paginacion.html" %}
+{% else %}
+  <p class="muted text-center py-5">Sin registros.</p>
+{% endif %}
+{% endblock %}

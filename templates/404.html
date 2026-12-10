@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}No encontrado{% endblock %}
+{% block contenido %}
+<div class="estrecho text-center py-5">
+  <p class="small-caps">Error 404</p>
+  <h1>Página no encontrada</h1>
+  <p class="muted my-3">Lo que buscas no existe o fue movido.</p>
+  <a class="btn btn-dark" href="{% url 'catalogo' %}">Volver al catálogo</a>
+</div>
+{% endblock %}

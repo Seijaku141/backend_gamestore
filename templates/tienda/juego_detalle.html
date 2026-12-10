@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load tienda_extras %}
+{% block titulo %}{{ juego.nombre }}{% endblock %}
+{% block contenido %}
+<a href="{% url 'catalogo' %}" class="muted small">← Volver al catálogo</a>
+<div class="row g-5 mt-1">
+  <div class="col-md-5 col-lg-4">{% include "tienda/parciales/_portada.html" %}</div>
+  <div class="col-md-7 col-lg-8">
+    <p class="small-caps mb-1">{{ juego.plataforma }}</p>
+    <h1 class="mb-3">{{ juego.nombre }}</h1>
+    <p class="fs-4 mb-3">{{ juego.precio|clp }}</p>
+    {% if juego.descripcion %}<p class="muted" style="max-width:55ch">{{ juego.descripcion }}</p>{% endif %}
+
+    {% if not juego.activo %}
+      <span class="etiqueta">Inactivo (solo visible para el personal)</span>
+    {% elif juego.stock == 0 %}
+      <span class="etiqueta">Agotado</span>
+    {% elif user.is_authenticated %}
+      <form method="post" action="{% url 'comprar' juego.pk %}" class="d-flex gap-2 align-items-center mt-4">{% csrf_token %}
+        <input type="number" name="cantidad" value="1" min="1" max="{{ juego.stock }}" class="form-control" style="width:90px" aria-label="Cantidad">
+        <button class="btn btn-dark" type="submit">Comprar</button>
+      </form>
+      <p class="muted small mt-2">{% if juego.stock_bajo %}Quedan solo {{ juego.stock }} unidades.{% else %}{{ juego.stock }} unidades disponibles.{% endif %}</p>
+    {% else %}
+      <a class="btn btn-dark mt-4" href="{% url 'login' %}?next={{ request.path }}">Ingresa para comprar</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

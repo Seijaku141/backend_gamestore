@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Cambiar contraseña{% endblock %}
+{% block contenido %}
+<div class="estrecho">
+  <h1 class="mb-4">Cambiar contraseña</h1>
+  <form method="post" class="tarjeta">{% csrf_token %}
+    {% include "tienda/parciales/_campos.html" %}
+    <button class="btn btn-dark" type="submit">Actualizar</button>
+    <a class="btn btn-ghost" href="{% url 'perfil' %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

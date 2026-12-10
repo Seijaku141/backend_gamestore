@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load tienda_extras %}
+{% block titulo %}Catálogo{% endblock %}
+{% block contenido %}
+<h1>Videojuegos</h1>
+<p class="muted mb-4">Elige tu próxima partida.</p>
+{% include "tienda/parciales/_filtros.html" %}
+{% if pagina %}
+<div class="row g-4">
+  {% for juego in pagina %}
+  <div class="col-6 col-md-4 col-lg-3 juego">
+    <a href="{% url 'juego_detalle' juego.pk %}">
+      {% include "tienda/parciales/_portada.html" %}
+      <div class="nombre">{{ juego.nombre }}</div>
+      <div class="meta">{{ juego.plataforma }}</div>
+      <div class="precio">{{ juego.precio|clp }}
+        {% if juego.stock == 0 %}<span class="etiqueta ms-1">Agotado</span>{% elif juego.stock_bajo %}<span class="etiqueta ms-1">Últimas {{ juego.stock }}</span>{% endif %}
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% include "tienda/parciales/_paginacion.html" %}
+{% else %}
+  <p class="muted text-center py-5">No encontramos videojuegos con esos filtros.</p>
+{% endif %}
+{% endblock %}

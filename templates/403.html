@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Acceso denegado{% endblock %}
+{% block contenido %}
+<div class="estrecho text-center py-5">
+  <p class="small-caps">Error 403</p>
+  <h1>No tienes permiso para ver esta página</h1>
+  <p class="muted my-3">Tu rol actual no incluye acceso a esta sección.</p>
+  <a class="btn btn-dark" href="{% url 'catalogo' %}">Volver al catálogo</a>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% load tienda_extras %}
+{% if pagina.paginator.num_pages > 1 %}
+<nav class="mt-4" aria-label="Paginación">
+  <ul class="pagination justify-content-center">
+    {% if pagina.has_previous %}
+      <li class="page-item"><a class="page-link" href="?{% qs page=pagina.previous_page_number %}">←</a></li>
+    {% endif %}
+    {% for n in pagina.paginator.page_range %}
+      <li class="page-item {% if n == pagina.number %}active{% endif %}"><a class="page-link" href="?{% qs page=n %}">{{ n }}</a></li>
+    {% endfor %}
+    {% if pagina.has_next %}
+      <li class="page-item"><a class="page-link" href="?{% qs page=pagina.next_page_number %}">→</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}

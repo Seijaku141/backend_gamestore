@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load tienda_extras %}
+{% block titulo %}Inventario{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">Inventario</h1>
+  <a class="btn btn-dark" href="{% url 'juego_crear' %}">Nuevo videojuego</a>
+</div>
+{% include "tienda/parciales/_filtros.html" %}
+{% if pagina %}
+<table class="tabla">
+  <thead><tr><th>Juego</th><th>Plataforma</th><th class="num">Precio</th><th class="num">Stock</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for j in pagina %}
+    <tr>
+      <td><a href="{% url 'juego_detalle' j.pk %}">{{ j.nombre }}</a></td>
+      <td>{{ j.plataforma }}</td>
+      <td class="num">{{ j.precio|clp }}</td>
+      <td class="num">{{ j.stock }}{% if j.stock == 0 %} <span class="etiqueta">Agotado</span>{% elif j.stock_bajo %} <span class="etiqueta">Bajo</span>{% endif %}</td>
+      <td class="muted">{% if j.activo %}Activo{% else %}Inactivo{% endif %}</td>
+      <td class="num text-nowrap">
+        <a href="{% url 'juego_editar' j.pk %}">Editar</a>
+        {% if es_admin %}<a href="{% url 'juego_eliminar' j.pk %}" class="ms-3" style="color:#b42318">Eliminar</a>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% include "tienda/parciales/_paginacion.html" %}
+{% else %}
+  <p class="muted text-center py-5">No hay videojuegos con esos criterios.</p>
+{% endif %}
+{% endblock %}

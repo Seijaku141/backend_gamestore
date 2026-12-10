@@ -1,0 +1,96 @@
+/* GameStore · diseño minimalista: blanco, negro y mucho aire */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #737373;
+  --line: #e7e5e4;
+  --accent: #111111;
+  --radius: 10px;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --bs-border-color: var(--line);
+  --bs-link-color: var(--ink);
+  --bs-link-hover-color: var(--muted);
+}
+
+body { background: var(--bg); color: var(--ink); letter-spacing: -0.005em; }
+a { text-decoration: none; }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
+h1 { font-size: 1.75rem; }
+.muted { color: var(--muted); }
+.small-caps { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+main.contenedor { padding-top: 2.5rem; padding-bottom: 4rem; min-height: 70vh; }
+
+/* Navegación */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar .navbar-brand { font-weight: 700; letter-spacing: -0.03em; font-size: 1.15rem; }
+.topbar .nav-link { color: var(--muted); font-size: .92rem; padding: .35rem .75rem; }
+.topbar .nav-link:hover, .topbar .nav-link.activo { color: var(--ink); }
+.subnav { background: var(--bg); border-bottom: 1px solid var(--line); }
+.subnav a { display: inline-block; padding: .55rem 0; margin-right: 1.5rem; font-size: .85rem; color: var(--muted); border-bottom: 2px solid transparent; }
+.subnav a:hover, .subnav a.activo { color: var(--ink); border-bottom-color: var(--ink); }
+.contador { background: var(--ink); color: #fff; border-radius: 99px; font-size: .7rem; padding: .1rem .45rem; margin-left: .25rem; }
+
+/* Botones */
+.btn { border-radius: 8px; font-size: .9rem; padding: .5rem 1rem; box-shadow: none !important; }
+.btn-dark, .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-dark:hover, .btn-primary:hover { background: #333; border-color: #333; color: #fff; }
+.btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink); background: transparent; color: var(--ink); }
+.btn-link-danger { color: #b42318; background: none; border: 0; padding: 0; font-size: .85rem; }
+.btn-sm { padding: .3rem .7rem; font-size: .8rem; }
+
+/* Formularios */
+.form-control, .form-select { border-radius: 8px; border-color: var(--line); background-color: var(--surface); font-size: .92rem; padding: .55rem .75rem; }
+.form-control:focus, .form-select:focus { border-color: var(--ink); box-shadow: none; }
+.form-label { font-size: .8rem; color: var(--muted); margin-bottom: .3rem; }
+.form-check-input:checked { background-color: var(--ink); border-color: var(--ink); }
+.tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+.estrecho { max-width: 520px; margin: 0 auto; }
+
+/* Tarjetas de juegos */
+.portada { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, hsl(var(--tono) 30% 94%), hsl(var(--tono) 25% 86%)); }
+.portada span { font-size: 2.6rem; font-weight: 300; letter-spacing: -0.05em; color: hsl(var(--tono) 20% 35%); }
+.portada img { width: 100%; height: 100%; object-fit: cover; }
+.juego a { color: inherit; display: block; }
+.juego .nombre { font-weight: 500; font-size: .95rem; margin: .75rem 0 .1rem; line-height: 1.25; }
+.juego .meta { font-size: .8rem; color: var(--muted); }
+.juego .precio { font-size: .95rem; margin-top: .25rem; }
+.juego:hover .portada { transform: translateY(-2px); transition: transform .2s; }
+.etiqueta { font-size: .7rem; border: 1px solid var(--line); border-radius: 99px; padding: .1rem .55rem; color: var(--muted); background: var(--surface); }
+
+/* Tablas */
+.tabla { width: 100%; font-size: .9rem; }
+.tabla th { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 500; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+.tabla td { padding: .8rem .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tabla tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Estados */
+.estado { font-size: .8rem; white-space: nowrap; }
+.estado::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: .45rem; background: #a3a3a3; }
+.estado-pendiente::before { background: #d4a72c; }
+.estado-pagado::before { background: #3b82f6; }
+.estado-enviado::before { background: #8b5cf6; }
+.estado-entregado::before { background: #16a34a; }
+.estado-cancelado::before { background: #dc2626; }
+
+/* Indicadores */
+.indicador .valor { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+
+/* Mensajes */
+.alert { border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); font-size: .9rem; }
+.alert-success { border-left: 3px solid #16a34a; }
+.alert-danger { border-left: 3px solid #dc2626; }
+.alert-warning { border-left: 3px solid #d4a72c; }
+.alert-info { border-left: 3px solid #3b82f6; }
+
+/* Paginación */
+.pagination { gap: .25rem; }
+.page-link { border-radius: 8px !important; border: 1px solid var(--line); color: var(--ink); font-size: .85rem; }
+.page-item.active .page-link { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; padding: 1.5rem 0; }

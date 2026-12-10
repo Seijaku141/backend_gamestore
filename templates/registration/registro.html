@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block contenido %}
+<div class="estrecho">
+  <h1 class="mb-1">Crear cuenta</h1>
+  <p class="muted mb-4">¿Ya tienes cuenta? <a href="{% url 'login' %}"><u>Ingresa</u></a></p>
+  <form method="post" class="tarjeta">{% csrf_token %}
+    {% include "tienda/parciales/_campos.html" %}
+    <button class="btn btn-dark w-100" type="submit">Registrarme</button>
+  </form>
+</div>
+{% endblock %}

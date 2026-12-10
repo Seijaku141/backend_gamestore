@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar eliminación{% endblock %}
+{% block contenido %}
+<div class="estrecho text-center py-4">
+  <p class="small-caps">Confirmar eliminación</p>
+  <h1 class="mb-3">¿Eliminar «{{ objeto }}»?</h1>
+  <p class="muted mb-4">Esta acción no se puede deshacer.</p>
+  <form method="post" class="d-flex justify-content-center gap-2">{% csrf_token %}
+    <button class="btn btn-dark" type="submit">Sí, eliminar</button>
+    <a class="btn btn-ghost" href="{% if volver_args %}{% url volver volver_args.0 %}{% else %}{% url volver %}{% endif %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

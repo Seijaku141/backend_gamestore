@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load tienda_extras %}
+{% block titulo %}Reporte de ventas{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">Reporte de ventas</h1>
+  <a class="btn btn-ghost btn-sm" href="?{{ params }}&formato=csv">Exportar CSV</a>
+</div>
+<form method="get" class="row g-2 align-items-end mb-4">
+  {% for field in filtros %}
+    <div class="col-6 col-md"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>{{ field }}</div>
+  {% endfor %}
+  <div class="col-12 col-md-auto d-flex gap-2">
+    <button class="btn btn-dark" type="submit">Generar</button>
+    <a class="btn btn-ghost" href="{% url 'reporte' %}">Limpiar</a>
+  </div>
+</form>
+{% if filtros.non_field_errors %}<div class="alert alert-danger">{{ filtros.non_field_errors }}</div>{% endif %}
+
+<p class="small muted text-end">Total (sin cancelados): <strong class="text-dark">{{ total|clp }}</strong></p>
+{% if pagina %}
+<table class="tabla">
+  <thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Juego</th><th class="num">Cant.</th><th class="num">Total</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for p in pagina %}
+    <tr><td>{{ p.codigo }}</td><td class="muted">{{ p.creado|date:"d/m/Y H:i" }}</td><td>{{ p.cliente.username }}</td>
+        <td>{{ p.videojuego.nombre }} <span class="muted small">{{ p.videojuego.plataforma }}</span></td>
+        <td class="num">{{ p.cantidad }}</td><td class="num">{{ p.total|clp }}</td><td>{{ p.get_estado_display }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% include "tienda/parciales/_paginacion.html" %}
+{% else %}
+  <p class="muted text-center py-5">No hay ventas con esos filtros.</p>
+{% endif %}
+{% endblock %}

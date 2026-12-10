@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load tienda_extras %}
+{% block titulo %}Mis pedidos{% endblock %}
+{% block contenido %}
+<h1 class="mb-4">Mis pedidos</h1>
+{% if pagina %}
+<table class="tabla">
+  <thead><tr><th>Pedido</th><th>Juego</th><th class="num">Cant.</th><th class="num">Total</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for p in pagina %}
+    <tr>
+      <td>{{ p.codigo }}<div class="muted small">{{ p.creado|date:"d/m/Y H:i" }}</div></td>
+      <td>{{ p.videojuego.nombre }}<div class="muted small">{{ p.videojuego.plataforma }}</div></td>
+      <td class="num">{{ p.cantidad }}</td>
+      <td class="num">{{ p.total|clp }}</td>
+      <td><span class="estado estado-{{ p.estado }}">{{ p.get_estado_display }}</span>
+        {% if p.pagado_en %}<div class="muted small">{{ p.get_metodo_pago_display }} · {{ p.pagado_en|date:"d/m/Y H:i" }}</div>{% endif %}</td>
+      <td class="num">
+        {% if p.estado == 'pendiente' %}
+        <form method="post" action="{% url 'pedido_estado' p.pk %}" onsubmit="return confirm('¿Confirmar esta acción?')">{% csrf_token %}
+          <button class="btn-link-danger" name="estado" value="cancelado" type="submit">Cancelar</button>
+        </form>
+        <a class="btn-link-success" href="{% url 'pagar_pedido' p.pk %}">Pagar</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% include "tienda/parciales/_paginacion.html" %}
+{% else %}
+  <p class="muted text-center py-5">Aún no tienes pedidos. <a href="{% url 'catalogo' %}"><u>Explorar catálogo</u></a></p>
+{% endif %}
+{% endblock %}

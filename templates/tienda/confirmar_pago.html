@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load tienda_extras %}
+{% block titulo %}Confirmar pago{% endblock %}
+{% block contenido %}
+<div class="estrecho py-4">
+  <p class="small-caps text-center">Confirmar pago</p>
+  <h1 class="mb-3 text-center">Pedido {{ pedido.codigo }}</h1>
+  <p class="muted text-center mb-4">{{ pedido.cantidad }} × {{ pedido.videojuego.nombre }} — <strong>{{ pedido.total|clp }}</strong></p>
+  <form method="post">{% csrf_token %}
+    {% include "tienda/parciales/_campos.html" %}
+    <div class="d-flex justify-content-center gap-2">
+      <button class="btn btn-dark" type="submit">Confirmar pago</button>
+      <a class="btn btn-ghost" href="{% url 'mis_pedidos' %}">Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
